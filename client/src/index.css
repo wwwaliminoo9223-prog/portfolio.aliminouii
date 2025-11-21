@@ -35,69 +35,54 @@
 
   --font-sans: "Inter", sans-serif;
   --font-display: "Space Grotesk", sans-serif;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 4s ease-in-out infinite alternate;
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+  }
+  
+  @keyframes glow {
+    from { box-shadow: 0 0 10px -10px var(--primary); }
+    to { box-shadow: 0 0 20px 5px var(--primary/30); }
+  }
 }
 
-/* Forced Dark Mode Theme for "Complete & Dark" Request */
+/* Forced Dark Mode Theme - High End "Cyber-Architect" */
 :root {
-  /* Deep Charcoal & Blue Neon Palette */
-  --background: 222 47% 11%; /* Very dark blue/grey */
-  --foreground: 210 40% 98%; /* Off-white text */
-
-  --card: 217 33% 17%; /* Lighter dark for cards */
-  --card-foreground: 210 40% 98%;
-
-  --popover: 217 33% 17%;
-  --popover-foreground: 210 40% 98%;
-
-  --primary: 210 100% 50%; /* Vibrant Blue Accent */
-  --primary-foreground: 222 47% 11%;
-
-  --secondary: 217 19% 27%; /* Muted grey-blue */
-  --secondary-foreground: 210 40% 98%;
-
-  --muted: 217 19% 27%;
-  --muted-foreground: 215 20% 65%;
-
-  --accent: 180 100% 50%; /* Cyan/Teal second accent */
-  --accent-foreground: 222 47% 11%;
-
-  --destructive: 0 62% 30%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 217 19% 27%;
-  --input: 217 19% 27%;
-  --ring: 210 100% 50%;
-
-  --radius: 0.5rem; /* Standard UI radius */
-
-  --chart-1: 220 70% 50%;
-  --chart-2: 160 60% 45%;
-  --chart-3: 30 80% 55%;
-  --chart-4: 280 65% 60%;
-  --chart-5: 340 75% 55%;
-}
-
-/* Dark class is redundant if we force root, but keeping it for potential toggle */
-.dark {
-  --background: 222 47% 11%;
+  /* Deepest Void Blue & Electric Indigo */
+  --background: 230 35% 7%; 
   --foreground: 210 40% 98%;
-  --card: 217 33% 17%;
+
+  --card: 230 25% 10%;
   --card-foreground: 210 40% 98%;
-  --popover: 217 33% 17%;
+
+  --popover: 230 25% 10%;
   --popover-foreground: 210 40% 98%;
-  --primary: 210 100% 50%;
-  --primary-foreground: 222 47% 11%;
-  --secondary: 217 19% 27%;
+
+  --primary: 250 100% 65%; /* Electric Violet/Indigo */
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 230 20% 15%;
   --secondary-foreground: 210 40% 98%;
-  --muted: 217 19% 27%;
-  --muted-foreground: 215 20% 65%;
-  --accent: 180 100% 50%;
-  --accent-foreground: 222 47% 11%;
+
+  --muted: 230 20% 15%;
+  --muted-foreground: 230 15% 65%;
+
+  --accent: 190 100% 50%; /* Cyan for high-tech highlights */
+  --accent-foreground: 230 35% 7%;
+
   --destructive: 0 62% 30%;
   --destructive-foreground: 210 40% 98%;
-  --border: 217 19% 27%;
-  --input: 217 19% 27%;
-  --ring: 210 100% 50%;
+
+  --border: 230 20% 18%;
+  --input: 230 20% 18%;
+  --ring: 250 100% 65%;
+
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -106,13 +91,30 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    background-image: 
+      radial-gradient(circle at 50% 0%, hsl(250 100% 65% / 0.1), transparent 50%),
+      radial-gradient(circle at 0% 50%, hsl(190 100% 50% / 0.05), transparent 40%);
+    background-attachment: fixed;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
   }
-  
-  /* Smooth scrolling for anchor links */
   html {
     scroll-behavior: smooth;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--secondary));
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
   }
 }
