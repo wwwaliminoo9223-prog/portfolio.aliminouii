@@ -1,13 +1,11 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Code2, Home, User, Briefcase, Mail, Layers, Lock } from "lucide-react";
+import { Menu, X, Code2, Home, User, Briefcase, Mail, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { useLocation } from "wouter";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [, setLocation] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,16 +65,7 @@ export function Navbar() {
             </a>
           ))}
           <Button 
-            variant="outline"
-            size="sm"
-            onClick={() => setLocation("/admin/login")}
-            className="ml-4 gap-2"
-            data-testid="button-admin"
-          >
-            <Lock className="w-4 h-4" /> Admin
-          </Button>
-          <Button 
-            className="ml-2" 
+            className="ml-4" 
             size="sm"
             onClick={(e) => {
               const el = document.querySelector("#contact");
@@ -112,18 +101,7 @@ export function Navbar() {
                 {link.name}
               </a>
             ))}
-            <div className="pt-4 mt-2 border-t border-border space-y-2">
-              <Button 
-                variant="outline"
-                className="w-full gap-2 justify-center"
-                onClick={() => {
-                  setIsOpen(false);
-                  setLocation("/admin/login");
-                }}
-                data-testid="button-admin-mobile"
-              >
-                <Lock className="w-4 h-4" /> Admin
-              </Button>
+            <div className="pt-4 mt-2 border-t border-border">
               <Button className="w-full">Hire Me</Button>
             </div>
           </div>
