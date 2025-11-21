@@ -42,8 +42,8 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
-      <div className="absolute top-4 left-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4 relative">
+      <div className="absolute top-4 left-4 z-50">
         <Button
           onClick={() => setLocation("/")}
           variant="ghost"
@@ -54,7 +54,7 @@ export default function AdminLogin() {
           <ArrowLeft className="w-4 h-4" /> Back
         </Button>
       </div>
-      <Card className="w-full max-w-md bg-slate-800 border-slate-700">
+      <Card className="w-full max-w-md bg-slate-800 border-slate-700 relative z-10">
         <div className="p-8">
           <h1 className="text-3xl font-bold text-center mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-400">
             Admin Panel
