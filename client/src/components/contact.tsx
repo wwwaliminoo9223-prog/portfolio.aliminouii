@@ -2,60 +2,72 @@ import { Section } from "./ui/section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 export function Contact() {
   return (
     <Section id="contact">
       <div className="grid md:grid-cols-2 gap-12 md:gap-24">
         <div>
-          <h2 className="text-3xl font-bold mb-6">Let's Build Together</h2>
-          <p className="text-muted-foreground mb-8">
+          <h2 className="text-4xl font-bold mb-6">Let's Build Together</h2>
+          <p className="text-muted-foreground mb-8 text-lg">
             Whether you have a project in mind or just want to connect, feel free to reach out. 
             I'm always open to discussing new opportunities.
           </p>
           
-          <div className="space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-secondary flex items-center justify-center">
-                <Mail className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wider">Email</p>
-                <a href="mailto:hello@aliminoui.dev" className="font-medium hover:underline">hello@aliminoui.dev</a>
-              </div>
-            </div>
+          <div className="grid gap-6">
+            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+              <CardContent className="flex items-center gap-4 p-6">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                  <Mail className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1">Email</p>
+                  <a href="mailto:hello@aliminoui.dev" className="font-medium hover:text-primary transition-colors text-lg">hello@aliminoui.dev</a>
+                </div>
+              </CardContent>
+            </Card>
             
-             {/* Placeholder contact info */}
-             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-secondary flex items-center justify-center">
-                <MapPin className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wider">Location</p>
-                <p className="font-medium">Available Remote</p>
-              </div>
-            </div>
+             <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+              <CardContent className="flex items-center gap-4 p-6">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                  <MapPin className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1">Location</p>
+                  <p className="font-medium text-lg">Available Remote</p>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
         
-        <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <label htmlFor="name" className="text-sm font-medium">Name</label>
-              <Input id="name" placeholder="John Doe" className="bg-background" />
+        <div className="bg-card border border-border rounded-xl p-8 shadow-lg">
+          <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <div className="grid grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label htmlFor="name" className="text-sm font-medium">Name</label>
+                <Input id="name" placeholder="John Doe" className="bg-background border-input focus:border-primary" />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="email" className="text-sm font-medium">Email</label>
+                <Input id="email" type="email" placeholder="john@example.com" className="bg-background border-input focus:border-primary" />
+              </div>
             </div>
             <div className="space-y-2">
-              <label htmlFor="email" className="text-sm font-medium">Email</label>
-              <Input id="email" type="email" placeholder="john@example.com" className="bg-background" />
+              <label htmlFor="subject" className="text-sm font-medium">Subject</label>
+              <Input id="subject" placeholder="Project Inquiry" className="bg-background border-input focus:border-primary" />
             </div>
-          </div>
-          <div className="space-y-2">
-            <label htmlFor="message" className="text-sm font-medium">Message</label>
-            <Textarea id="message" placeholder="Tell me about your project..." className="min-h-[150px] bg-background" />
-          </div>
-          <Button className="w-full" size="lg">Send Message</Button>
-        </form>
+            <div className="space-y-2">
+              <label htmlFor="message" className="text-sm font-medium">Message</label>
+              <Textarea id="message" placeholder="Tell me about your project..." className="min-h-[150px] bg-background border-input focus:border-primary resize-none" />
+            </div>
+            <Button className="w-full h-12 text-base font-bold" size="lg">
+              Send Message <Send className="ml-2 w-4 h-4" />
+            </Button>
+          </form>
+        </div>
       </div>
     </Section>
   );
