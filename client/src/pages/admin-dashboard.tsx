@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Trash2, Plus, Edit2 } from "lucide-react";
+import { Trash2, Plus, Edit2, ArrowLeft } from "lucide-react";
 
 interface Project {
   id: string;
@@ -169,14 +169,24 @@ export default function AdminDashboard() {
           <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-400">
             Portfolio Manager
           </h1>
-          <Button
-            onClick={handleLogout}
-            variant="outline"
-            className="border-slate-600 text-slate-200 hover:bg-slate-700"
-            data-testid="button-logout"
-          >
-            Logout
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              onClick={() => setLocation("/")}
+              variant="outline"
+              className="border-slate-600 text-slate-200 hover:bg-slate-700 gap-2"
+              data-testid="button-back"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Site
+            </Button>
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="border-slate-600 text-slate-200 hover:bg-slate-700"
+              data-testid="button-logout"
+            >
+              Logout
+            </Button>
+          </div>
         </div>
 
         {/* Add Project Button */}

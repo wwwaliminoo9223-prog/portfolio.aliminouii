@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { ArrowLeft } from "lucide-react";
 
 export default function AdminLogin() {
   const [, setLocation] = useLocation();
@@ -42,6 +43,17 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
+      <div className="absolute top-4 left-4">
+        <Button
+          onClick={() => setLocation("/")}
+          variant="ghost"
+          size="sm"
+          className="gap-2 text-slate-300 hover:text-slate-100 hover:bg-slate-700"
+          data-testid="button-back"
+        >
+          <ArrowLeft className="w-4 h-4" /> Back
+        </Button>
+      </div>
       <Card className="w-full max-w-md bg-slate-800 border-slate-700">
         <div className="p-8">
           <h1 className="text-3xl font-bold text-center mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-400">
