@@ -24,7 +24,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1">Email</p>
-                  <a href="mailto:hello@aliminoui.dev" className="font-medium hover:text-primary transition-colors text-lg">hello@aliminoui.dev</a>
+                  <a href="mailto:www.aliminoo9223@gmail.com" className="font-medium hover:text-primary transition-colors text-lg break-all">www.aliminoo9223@gmail.com</a>
                 </div>
               </CardContent>
             </Card>
